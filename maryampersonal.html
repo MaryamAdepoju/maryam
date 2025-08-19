@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adepoju Maryam — Web Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#4caf50; --glass: rgba(255,255,255,0.04);
+    }
+    [data-theme="light"]{ --bg:#f6f8fb; --card:#ffffff; --muted:#556270; --accent:#0b7a49; --glass: rgba(0,0,0,0.03); }
+
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial; background:var(--bg); color:var(--muted)}
+    a{color:var(--accent); text-decoration:none}
+    .wrap{max-width:1100px; margin:36px auto; padding:24px}
+
+    /* Header */
+    header{display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,var(--accent),#2e7d32); display:flex; align-items:center; justify-content:center; color:white; font-weight:700}
+    nav{display:flex; gap:14px; align-items:center}
+    nav a{padding:8px 12px; border-radius:8px; color:var(--muted); font-weight:600}
+    nav a:hover{background:var(--glass); color:var(--accent)}
+    .theme-toggle{background:transparent; border:1px solid var(--glass); padding:8px 10px; border-radius:10px; cursor:pointer; color:var(--muted)}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1fr 360px; gap:28px; margin-top:28px; align-items:center}
+    .hero-card{background:var(--card); padding:28px; border-radius:16px; box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    .hero h1{margin:0; font-size:28px; color:var(--card) ; color:var(--muted);}
+    .hero .name{font-size:34px; font-weight:800; color:var(--accent); margin-top:8px}
+    .hero p{margin:16px 0 0; line-height:1.6; color:var(--muted)}
+    .cta{margin-top:20px; display:flex; gap:12px}
+    .btn{background:var(--accent); color:white; padding:10px 16px; border-radius:10px; border:none; cursor:pointer; font-weight:700}
+    .btn.ghost{background:transparent; border:1px solid var(--glass); color:var(--muted)}
+
+    /* Profile card */
+    .profile{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:20px; border-radius:12px; text-align:center}
+    .avatar{width:100px;height:100px;border-radius:12px;margin:0 auto;background:linear-gradient(135deg,#fff, #ddd); display:flex;align-items:center;justify-content:center;color:#333;font-weight:800}
+    .role{margin-top:10px;font-weight:700;color:var(--muted)}
+    .mini{font-size:13px;color:var(--muted); margin-top:6px}
+
+    /* Sections */
+    section{margin-top:28px}
+    h2{margin:0 0 14px 0; color:var(--muted); font-size:20px}
+    .card{background:var(--card); padding:18px; border-radius:14px}
+
+    /* Skills */
+    .skills-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+    .skill{margin-bottom:12px}
+    .skill .label{display:flex; justify-content:space-between; font-weight:600; font-size:13px}
+    .bar{height:10px;background:var(--glass); border-radius:999px; overflow:hidden;margin-top:8px}
+    .bar > i{display:block; height:100%; background:linear-gradient(90deg,var(--accent), #66bb6a); width:0%; transition:width 1s ease}
+
+    /* Portfolio grid */
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+    .project{border-radius:10px; overflow:hidden; position:relative}
+    .project img{width:100%; height:150px; object-fit:cover; display:block}
+    .project .meta{padding:12px;background:linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.02))}
+    .project h4{margin:0 0 6px 0}
+    .project p{margin:0;font-size:13px;color:var(--muted)}
+
+    /* Contact */
+    .contact-grid{display:grid; grid-template-columns:1fr 360px; gap:18px}
+    input, textarea{width:100%; padding:12px; border-radius:8px; border:1px solid var(--glass); background:transparent; color:var(--muted); resize:vertical}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Footer */
+    footer{margin-top:36px; text-align:center; color:var(--muted); font-size:13px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      nav{display:none}
+    }
+
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">AM</div>
+        <div>
+          <div style="font-weight:800;color:var(--muted)">Adepoju Maryam</div>
+          <div style="font-size:13px;color:var(--muted)">Web Designer & Frontend Developer</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="theme-toggle" id="themeToggle">Toggle</button>
+        <a class="btn" href="#contact">Hire Me</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="hero-card card">
+          <h1>Hello — I’m <span class="name">Adepoju Maryam</span></h1>
+          <p>I design and build modern, responsive websites that help brands connect with their audience. I focus on clean interfaces, fast performance, and accessible experiences.</p>
+          <div class="cta">
+            <a class="btn" href="#portfolio">View Work</a>
+            <a class="btn ghost" href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <aside class="profile">
+          <div class="avatar">AM</div>
+          <div class="role">Web Designer</div>
+          <div class="mini">HTML • CSS • JavaScript • React • Tailwind</div>
+        </aside>
+      </div>
+
+      <section id="about">
+        <h2>About</h2>
+        <div class="card">
+          <p style="margin:0 0 10px">I’m <strong>Adepoju Maryam</strong>, a web designer and frontend developer passionate about creating user-friendly and visually appealing websites. My work blends creativity with technical skills to produce sites that look great and perform well.</p>
+          <p style="margin:0">This site is a clean, responsive example built as a snapshot for my portfolio — perfect for screenshots to showcase layout, typography, and UI choices.</p>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2>Skills & Expertise</h2>
+        <div class="card skills-grid">
+          <div>
+            <div class="skill"><div class="label"><span>HTML</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div>
+            <div class="skill"><div class="label"><span>CSS</span><span>87%</span></div><div class="bar"><i style="width:87%"></i></div></div>
+            <div class="skill"><div class="label"><span>JavaScript</span><span>80%</span></div><div class="bar"><i style="width:80%"></i></div></div>
+          </div>
+          <div>
+            <div class="skill"><div class="label"><span>React</span><span>75%</span></div><div class="bar"><i style="width:75%"></i></div></div>
+            <div class="skill"><div class="label"><span>Tailwind / Bootstrap</span><span>85%</span></div><div class="bar"><i style="width:85%"></i></div></div>
+            <div class="skill"><div class="label"><span>UI/UX</span><span>82%</span></div><div class="bar"><i style="width:82%"></i></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio">
+        <h2>Portfolio Samples</h2>
+        <div class="grid" style="margin-top:12px">
+
+          <div class="project card">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop&crop=faces" alt="Project 1">
+            <div class="meta">
+              <h4>Animated Signup Form</h4>
+              <p>Interactive login/signup UI with smooth overlay transition. Built with HTML, CSS & JavaScript.</p>
+            </div>
+          </div>
+
+          <div class="project card">
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop&crop=faces" alt="Project 2">
+            <div class="meta">
+              <h4>Business Landing Page</h4>
+              <p>Responsive landing page for a local business, with contact call-to-action and clean layout.</p>
+            </div>
+          </div>
+
+          <div class="project card">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&crop=faces" alt="Project 3">
+            <div class="meta">
+              <h4>School Portal UI</h4>
+              <p>Mockup of a school portal with student and teacher login flows and dashboard design.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <div class="card contact-grid">
+          <form onsubmit="sendMessage(event)">
+            <input type="text" id="name" placeholder="Your name" required />
+            <input type="email" id="email" placeholder="Your email" required style="margin-top:12px" />
+            <textarea id="message" rows="5" placeholder="Message" style="margin-top:12px"></textarea>
+            <div style="margin-top:12px"><button class="btn">Send Message</button></div>
+            <div class="small" style="margin-top:10px">(This button opens your email app for demo; in a real site you'd connect a backend.)</div>
+          </form>
+
+          <aside class="profile card">
+            <div style="font-weight:700;color:var(--muted)">Contact Details</div>
+            <div class="mini" style="margin-top:10px">Email: <a href="mailto:youremail@example.com">youremail@example.com</a></div>
+            <div class="mini" style="margin-top:6px">Location: Oyo, Nigeria</div>
+            <div style="margin-top:12px"><a class="btn" href="#portfolio">See Work</a></div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="small">© <span id="year"></span> Adepoju Maryam — Web Designer</div>
+    </footer>
+  </div>
+
+  <script>
+    // Fill year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle
+    const toggleBtn = document.getElementById('themeToggle');
+    toggleBtn.addEventListener('click', ()=>{
+      const el = document.documentElement;
+      const cur = document.body.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-theme', next);
+    });
+
+    // Simple send: opens mailto with content
+    function sendMessage(e){
+      e.preventDefault();
+      const n = document.getElementById('name').value;
+      const em = document.getElementById('email').value;
+      const msg = document.getElementById('message').value;
+      const subject = encodeURIComponent('Portfolio message from ' + n);
+      const body = encodeURIComponent('Name: ' + n + '\nEmail: ' + em + '\n\n' + msg);
+      window.location.href = `mailto:adepojumaryam8@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+<form action="https://formspree.io/f/yourFormID" method="POST">
+  <input type="text" name="name" placeholder="Your Name">
+  <input type="email" name="email" placeholder="Your Email">
+  <textarea name="message" placeholder="Your Message"></textarea>
+  <button type="submit">Send</button>
+</form>
+
+    // Animate bars on load
+    window.addEventListener('load', ()=>{
+      document.querySelectorAll('.bar > i').forEach((el)=>{
+        const w = el.style.width || '70%';
+        // small timeout for smoothness
+        setTimeout(()=> el.style.width = el.style.width, 100);
+      });
+    });
+  </script>
+</body>
+</html>
